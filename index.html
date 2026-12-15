@@ -3,14 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KV Live Wallpapers</title>
+<title>KV Live Wallpapers — Hình nền động Android</title>
+<meta name="description" content="KV Live Wallpapers: hình nền động Android chất lượng cao. Hồ cá Koi 3D và quả cầu tuyết Giáng sinh 3D, tiết kiệm pin, không cần quyền nguy hiểm.">
+<link rel="icon" href="assets/koi-icon.png">
+<style>
+  :root {
+    --bg: #07111f;
+    --bg2: #0d1d33;
+    --card: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.12);
+    --text: #eaf2ff;
+    --muted: #9fb3cf;
+    --accent: #5ad1ff;
+    --accent2: #ffc766;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 80% -10%, #1b3a66 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 30%, #20406e 0%, transparent 60%),
+                linear-gradient(180deg, var(--bg), var(--bg2));
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px);
+    background: rgba(7,17,31,0.7);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; color: var(--text); }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 88px 0 64px; text-align: center; }
+  .eyebrow {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--accent2);
+    font-size: 14px; letter-spacing: .4px;
+  }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 22px 0 16px; letter-spacing: -0.5px; }
+  h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 12px; font-weight: 600;
+    background: linear-gradient(90deg, var(--accent), #8ee0ff); color: #06203a;
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.05); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-left: 10px; }
+  .hero-stats { display: flex; justify-content: center; gap: 36px; margin-top: 48px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  .hero-stats b { display: block; color: var(--text); font-size: 22px; }
+
+  section { padding: 64px 0; }
+  h2 { font-size: 32px; margin: 0 0 10px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); margin: 0 0 36px; font-size: 17px; }
+
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .app {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .app-head { display: flex; gap: 16px; align-items: center; }
+  .app-head img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .app h3 { margin: 0; font-size: 22px; }
+  .tag { font-size: 13px; color: var(--accent2); }
+  .app p { margin: 0; color: var(--muted); }
+  .app ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .app li { margin: 4px 0; }
+  .soon {
+    margin-top: auto; align-self: flex-start; padding: 8px 14px; border-radius: 10px;
+    background: rgba(255,199,102,0.12); color: var(--accent2); font-size: 14px; border: 1px solid rgba(255,199,102,0.3);
+  }
+  .live { background: rgba(90,209,255,0.12); color: var(--accent); border-color: rgba(90,209,255,0.35); }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .feature h4 { margin: 0 0 8px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  .icon { font-size: 22px; margin-bottom: 8px; }
+
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); display: block; }
+  .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; text-align: center; }
+
+  .privacy-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+    display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+  .privacy-box p { margin: 0; color: var(--muted); max-width: 640px; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  footer a { color: var(--muted); margin-right: 18px; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    nav a { margin-left: 14px; font-size: 14px; }
+    .hero { padding: 56px 0 40px; }
+    .btn.ghost { margin-left: 0; margin-top: 10px; }
+  }
+</style>
 </head>
 <body>
-<h1>KV Live Wallpapers</h1>
-<ul>
-  <li><strong>Koi KV Live Wallpaper</strong> — <a href="https://sites.google.com/view/kv-privacy-policy">Chính sách bảo mật</a></li>
-  <li><strong>Christmas KV Live Wallpaper</strong></li>
-</ul>
-<p>Liên hệ: qua trang Google Play của ứng dụng.</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/koi-icon.png" alt="">KV Live Wallpapers</a>
+    <nav>
+      <a href="#apps">Ứng dụng</a>
+      <a href="#features">Tính năng</a>
+      <a href="#gallery">Hình ảnh</a>
+      <a href="privacy.html">Bảo mật</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow">Hình nền động cho Android</span>
+    <h1>Biến màn hình chính thành <span>thế giới sống động</span></h1>
+    <p class="lead">Hồ cá Koi 3D bơi và gợn nước, hoặc quả cầu tuyết Giáng sinh với Santa, pháo hoa và tuyết rơi. Mượt, tiết kiệm pin và không cần quyền nguy hiểm.</p>
+    <a class="btn" href="#apps">Khám phá ứng dụng</a>
+    <a class="btn ghost" href="privacy.html">Chính sách bảo mật</a>
+    <div class="hero-stats">
+      <div><b>2</b>ứng dụng</div>
+      <div><b>3D</b>hiển thị thời gian thực</div>
+      <div><b>Tiết kiệm pin</b>tự tạm dừng khi ẩn</div>
+      <div><b>Android 8+</b>từ phiên bản 8.0</div>
+    </div>
+  </div>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>Ứng dụng</h2>
+      <p class="sub">Hai hình nền động được thiết kế riêng, đều miễn phí và có quảng cáo.</p>
+      <div class="apps">
+        <article class="app">
+          <div class="app-head">
+            <img src="assets/koi-icon.png" alt="Icon Koi KV Live Wallpaper">
+            <div>
+              <h3>Koi KV Live Wallpaper</h3>
+              <div class="tag">Hồ cá Koi 3D</div>
+            </div>
+          </div>
+          <p>Một hồ cá Koi sống động trên màn hình chính, với nước gợn, mưa rơi và tia nắng xuyên qua cây.</p>
+          <ul>
+            <li>20 loài koi, bơi tự nhiên, đuôi và vây chuyển động</li>
+            <li>Chạm để tạo gợn, nhấp đúp để thả thức ăn</li>
+            <li>10 nền hồ, cảm biến trọng lực tạo sóng</li>
+          </ul>
+          <span class="soon">Sắp có trên Google Play</span>
+        </article>
+
+        <article class="app">
+          <div class="app-head">
+            <img src="assets/christmas-icon.png" alt="Icon Christmas KV Live Wallpaper">
+            <div>
+              <h3>Christmas KV Live Wallpaper</h3>
+              <div class="tag">Quả cầu tuyết Giáng sinh 3D</div>
+            </div>
+          </div>
+          <p>Quả cầu thủy tinh 3D với ảnh của bạn bên trong, tuyết rơi, Santa bay qua bầu trời và pháo hoa rực rỡ.</p>
+          <ul>
+            <li>Santa và tuần lộc bay qua khoảng 30 giây một lần</li>
+            <li>Pháo hoa 8 kiểu và que pháo sáng vẽ bằng ngón tay</li>
+            <li>Đếm ngược đến Giáng sinh, lời chúc bằng pháo hoa</li>
+          </ul>
+          <span class="soon">Sắp có trên Google Play</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Vì sao chọn KV Live Wallpapers?</h2>
+      <p class="sub">Được làm để đẹp, mượt và nhẹ máy.</p>
+      <div class="features">
+        <div class="feature"><div class="icon">🎨</div><h4>Đồ họa 3D thực</h4><p>Ánh sáng, phản chiếu và chuyển động được dựng theo thời gian thực trên thiết bị.</p></div>
+        <div class="feature"><div class="icon">🔋</div><h4>Tiết kiệm pin</h4><p>Các chế độ Battery Saver, Balanced và Ultra Smooth. Tự dừng hoàn toàn khi hình nền không hiển thị.</p></div>
+        <div class="feature"><div class="icon">🔒</div><h4>Riêng tư</h4><p>Không yêu cầu tài khoản và không tự thu thập dữ liệu cá nhân. Ảnh của bạn chỉ nằm trên thiết bị.</p></div>
+        <div class="feature"><div class="icon">✋</div><h4>Tương tác</h4><p>Chạm, vuốt, nghiêng và lắc máy để thay đổi cảnh vật ngay trên màn hình chính.</p></div>
+        <div class="feature"><div class="icon">🌐</div><h4>Song ngữ</h4><p>Giao diện tiếng Anh và tiếng Việt.</p></div>
+        <div class="feature"><div class="icon">⚙️</div><h4>Không quyền nguy hiểm</h4><p>Không yêu cầu quyền truy cập vị trí, danh bạ, camera hay tệp của bạn.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Hình ảnh</h2>
+      <p class="sub">Christmas KV Live Wallpaper trên màn hình điện thoại.</p>
+      <div class="shots">
+        <figure><img src="assets/christmas-globe.png" alt="Quả cầu tuyết Giáng sinh" loading="lazy"><figcaption>Quả cầu tuyết 3D</figcaption></figure>
+        <figure><img src="assets/christmas-firework.png" alt="Pháo hoa lời chúc" loading="lazy"><figcaption>Pháo hoa và lời chúc</figcaption></figure>
+        <figure><img src="assets/christmas-sparkler.png" alt="Que pháo sáng" loading="lazy"><figcaption>Que pháo sáng</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="privacy-box">
+        <p><strong style="color:var(--text)">Quyền riêng tư của bạn quan trọng với chúng tôi.</strong> Đọc chính sách bảo mật đầy đủ cho cả hai ứng dụng, bao gồm cách quảng cáo Google AdMob được hiển thị và cách bạn thay đổi lựa chọn.</p>
+        <a class="btn" href="privacy.html">Xem chính sách bảo mật</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 kimvan (KV). Mọi quyền được bảo lưu.</div>
+    <div>
+      <a href="privacy.html">Chính sách bảo mật</a>
+      <a href="app-ads.txt">app-ads.txt</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
